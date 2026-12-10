@@ -3,7 +3,6 @@ const app = require('./src/app');
 const config = require('./src/config/config');
 const redisClient = require('./src/config/redis');
 
-// Jalankan server hanya saat dijalankan langsung (lokal), bukan saat di-import Vercel
 if (require.main === module) {
   const server = app.listen(config.PORT, () => {
     console.log(`[SERVER] Server berjalan di port ${config.PORT}`);

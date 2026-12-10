@@ -8,7 +8,17 @@ const redisClient = require('./config/redis');
 
 const app = express();
 
-// 1. Percayai reverse proxy pertama di cloud PaaS
+// Normalisasi path jika Vercel meneruskan URL dengan awalan /api
+app.use((req, res, next) => {
+  if (req.url.startsWith('/api/')) {
+    req.url = req.url.replace(/^\/api/, '') || '/';
+  } else if (req.url === '/api') {
+    req.url = '/';
+  }
+  next();
+});
+
+// 1. Percayai reverse proxy pertama di cloud
 app.set('trust proxy', 1);
 
 // 2. Pasang HTTP Security Headers
