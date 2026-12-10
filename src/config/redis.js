@@ -1,5 +1,4 @@
 // File: src/config/redis.js
-// Fungsi: Mengelola inisialisasi dan koneksi ke Redis Server
 const { createClient } = require('redis');
 const config = require('./config');
 
@@ -10,12 +9,10 @@ const client = createClient({
 client.on('error', (err) => console.error('[REDIS ERROR]', err.message));
 client.on('connect', () => console.log('[REDIS] Terhubung ke Redis Server'));
 
-(async () => {
-  try {
-    await client.connect();
-  } catch (err) {
+if (!client.isOpen) {
+  client.connect().catch((err) => {
     console.error('[REDIS CONNECT ERROR]', err.message);
-  }
-})();
+  });
+}
 
 module.exports = client;
