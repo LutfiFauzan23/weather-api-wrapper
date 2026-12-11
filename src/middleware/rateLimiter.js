@@ -3,7 +3,7 @@
 const rateLimit = require('express-rate-limit');
 
 const limiter = rateLimit({
-  windowMs: 1 * 60 * 1000, // 15 Menit
+  windowMs: 15 * 60 * 1000, // 15 Menit
   max: 100, // Batas maksimal 100 request per IP dalam 15 menit
   standardHeaders: true,
   legacyHeaders: false,
